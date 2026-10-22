@@ -103,7 +103,7 @@ The [semantic concordance](docs/certified-intellidynamics/SEMANTIC_CONCORDANCE.m
 [dependency graph](validation/certified-intellidynamics/dependency-graph.json),
 and [obligation ledger](validation/certified-intellidynamics/obligations.json)
 state the exact proof boundary. The authoritative formal checker is the compiled
-Lean 4.14.0 implementation in Hypermath. The Python model is independently
+Lean 4.35.0 implementation in Hypermath. The Python model is independently
 exhausted over its selected cases; arbitrary cross-language execution refinement
 remains `UNKNOWN`, not silently assumed.
 
