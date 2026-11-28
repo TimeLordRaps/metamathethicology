@@ -70,7 +70,10 @@ result; identifying it with native `==` remains unresolved.
 ## Formal and execution boundaries
 
 `Hypermath.CertifiedIntellidynamics` is a Lean 4.14.0 finite model importing
-only `Std`. Its executable checker is the implementation-assurance route for
+only `Std` (the version and status here describe the dated verification run;
+the module has since been archived as work in progress and is not part of the
+active Hypermath build). Its executable checker is the implementation-assurance
+route for
 the formal fragment. The command-line parser and process invocation remain
 trusted adapters; malformed parsed records enter the verified checker as
 `Wire.malformed` and are rejected. The Python implementation independently
