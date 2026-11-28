@@ -5,7 +5,7 @@ from __future__ import annotations
 from ordinatics.ordinals import OMEGA, ONE
 
 from .representation import decode_space, encode_space
-from .spaces import Assumption, Domain, Judgment, OperationSpace, Rule, close, reflect, replay
+from .spaces import Assumption, Domain, Judgment, OperationSpace, Rule, close, replay
 from .will_electrophysics import electrophysics_space
 
 
@@ -54,22 +54,24 @@ def electrophysics_demo() -> dict[str, object]:
 
 
 def demo() -> dict[str, object]:
-    """Exercise closure, exact recovery, a missing norm, and next-stage reflection."""
+    """Exercise closure, exact recovery, and a missing norm.
+
+    Next-stage reflection is no longer exercised here: the ``derivable-in``
+    reflection relation moved to hypermath's L4 self-kernel
+    (``Hypermath.L4Compositional.derivableIn``).
+    """
     space = deliberation_space()
     proof = close(space)
     context = replay(space, proof)
     recovered = decode_space(encode_space(space))
     without_norm = deliberation_space(include_norm=False)
     incomplete_context = replay(without_norm, close(without_norm))
-    reflection = reflect(space, proof, space.rules[0].conclusion, at=OMEGA + ONE + ONE)
     return {
         "initial_stage": str(OMEGA),
         "definition_recovered_exactly": recovered == space,
         "conditional_conclusion_derived": space.rules[0].conclusion in context,
         "conclusion_without_norm": "DERIVED" if space.rules[0].conclusion in incomplete_context
         else "NOT_DERIVED (truth UNKNOWN)",
-        "reflection_stage": str(reflection.stage),
-        "reflection_predicate": reflection.predicate,
         "native_self_derivation": "UNKNOWN",
         "unrestricted_self_truth": "NOT_ESTABLISHED",
         "will_electrophysics": electrophysics_demo(),

@@ -14,7 +14,6 @@ from metamathethicology import (
     BudgetExceeded,
     Domain,
     close,
-    reflect,
     replay,
 )
 from metamathethicology.will_electrophysics import (
@@ -401,13 +400,10 @@ def test_the_balance_lands_a_stage_later_than_the_terms_it_closes():
     assert space.stage == OMEGA + ONE + ONE
 
 
-def test_the_transport_can_be_reflected_at_a_strictly_later_stage():
-    space = electrophysics_space()
-    proof = close(space)
-    balance = next(r.conclusion for r in space.rules if r.name == "balance")
-    record = reflect(space, proof, balance, at=space.stage + ONE)
-    assert record.predicate == "derivable-in"
-    assert record.domain is Domain.METALOGIC
+# test_the_transport_can_be_reflected_at_a_strictly_later_stage was removed:
+# the metalogic `derivable-in` reflection relation moved to hypermath's L4
+# self-kernel (`Hypermath.L4Compositional.derivableIn`); metamathethicology
+# no longer carries a `reflect` operation or a METALOGIC domain.
 
 
 def test_an_exhausted_budget_is_unknown_rather_than_false():

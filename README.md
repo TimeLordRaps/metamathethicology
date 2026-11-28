@@ -15,10 +15,13 @@ not transfer proof or moral authority from any one of them.
 For the complete series, use the [foundations reader's map](https://github.com/TimeLordRaps/hyperethics/blob/main/docs/foundations_guide.md). It is a navigation guide, not a shared proof or endorsement.
 
 An **experimental local foundation** for Tyler Roost's proposed combination of
-**metamath, metaphysics, metaethics, and metalogic**. The spelling
+**metamath, metaphysics, and metaethics**. The spelling
 `metamathethicology` is intentional. In this project, `metamath` names the
 metamathematical component; compatibility with the separate **Metamath** proof
 language is limited to an integration example using the existing literal fragment.
+The metalogic `derivable-in` reflection relation has moved to hypermath's L4
+self-kernel (`Hypermath.L4Compositional.derivableIn`); this package no longer
+carries a metalogic domain or a `reflect` operation.
 
 The research target is **truly self-representable, self-definable, self-closing,
 self-verifiable self-derivation of the lower-order subjects from transfinite
@@ -30,9 +33,9 @@ It does **not** claim that this target has been achieved.
 - Exact Ordinatics stages `omega <= alpha < omega**omega`; omega is the first
   infinite ordinal. These are dimensionless language/operation ranks, not time,
   energy, utility, or other physical quantities.
-- Four separate domain tags; equal words across domains do not become equal claims.
+- Three separate domain tags; equal words across domains do not become equal claims.
 - Finite, variable-free inference rules with ordered premises and explicit bases.
-- Rules preserve or increase stages; reflection requires a strictly later stage.
+- Rules preserve or increase stages.
 - Finite least positive rule closure, with budget exhaustion reported as UNKNOWN
   through an exception. An absent derivation is not a false proposition.
 - Replay against the exact operation-space definition, including premises,
@@ -61,16 +64,13 @@ requires that extra and fails visibly if it is absent.
 
 ```python
 from ordinatics.ordinals import OMEGA, ONE
-from metamathethicology import close, decode_space, encode_space, reflect, replay
+from metamathethicology import close, decode_space, encode_space, replay
 from metamathethicology.examples import deliberation_space
 
 space = deliberation_space()
 proof = close(space)
 assert decode_space(encode_space(space)) == space
 assert space.rules[0].conclusion in replay(space, proof)
-
-record = reflect(space, proof, space.rules[0].conclusion, at=OMEGA + ONE + ONE)
-assert record.predicate == "derivable-in"
 
 # Without the explicitly declared norm, the ethical conclusion is underived.
 without_norm = deliberation_space(include_norm=False)

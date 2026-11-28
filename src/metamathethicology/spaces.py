@@ -4,6 +4,13 @@ Ground here means variable-free syntax, not a derivation from Hypermath's ground
 primitive. Proofs are relative to explicit assumptions and inference rules.
 Stage indices have no physical units. They order language/operation availability;
 they neither enumerate infinitely many operations nor supply missing premises.
+
+Metamathethicology is now ONLY the combinational-field substrate. The metalogic
+``derivable-in`` reflection relation has moved to hypermath's L4 self-kernel
+(``Hypermath.L4Compositional.derivableIn``); this package no longer carries a
+metalogic domain. The substrate itself (``OperationSpace``, ``close``,
+``replay``, ``Judgment``, ``Rule``, ``Assumption``, ``Step``, ``Derivation``)
+stays; only the metalogic reflection leaves.
 """
 
 from __future__ import annotations
@@ -15,12 +22,16 @@ from ordinatics.ordinals import OMEGA, Ordinal
 
 
 class Domain(str, Enum):
-    """The four components of the proposed metamathethicology research program."""
+    """The three components of the metamathethicology combinational substrate.
+
+    The metalogic component is not a domain here: the ``derivable-in``
+    reflection relation lives in hypermath's L4 self-kernel
+    (``Hypermath.L4Compositional.derivableIn``).
+    """
 
     METAMATH = "metamath"
     METAPHYSICS = "metaphysics"
     METAETHICS = "metaethics"
-    METALOGIC = "metalogic"
 
 
 class InvalidDerivation(ValueError):
@@ -259,27 +270,3 @@ def close(space: OperationSpace, *, max_steps: int = 10_000) -> Derivation:
             context.append(rule.conclusion)
             changed = True
     return Derivation(space_digest(space), tuple(steps))
-
-
-def reflect(
-    space: OperationSpace, derivation: Derivation, conclusion: Judgment,
-    *, at: Ordinal, max_steps: int = 10_000,
-) -> Judgment:
-    """At a strictly later stage, describe an actually replayed derivation.
-
-    The returned predicate is 'derivable-in', not an unrestricted truth predicate.
-    It binds the source space, complete trace, and exact selected conclusion.
-    Merely writing an atom with this predicate does not constitute reflection
-    evidence: use this function to replay the source trace.
-    """
-    from .representation import derivation_digest, judgment_digest, space_digest
-
-    _stage(at)
-    if at <= space.stage:
-        raise ValueError("reflection requires a strictly later stage")
-    if conclusion not in replay(space, derivation, max_steps=max_steps):
-        raise InvalidDerivation("the reflected conclusion is absent from the checked context")
-    return Judgment(
-        Domain.METALOGIC, "derivable-in",
-        (space_digest(space), derivation_digest(derivation), judgment_digest(conclusion)), at,
-    )

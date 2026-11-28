@@ -1,5 +1,10 @@
 """Metamathethicology: ordinatics-first, explicitly relative operation spaces.
 
+Metamathethicology is ONLY the combinational-field substrate. The metalogic
+`derivable-in` reflection relation has moved to hypermath's L4 self-kernel
+(`Hypermath.L4Compositional.derivableIn`); this package no longer carries a
+metalogic domain or a `reflect` operation.
+
 The combination fields built on that substrate are submodules, imported directly:
 `metamathethicology.will_electrophysics` transports electrical law, cited from
 `hyperphysics`, onto the will tensor, cited from `hyperethics`, and
@@ -30,14 +35,13 @@ from .spaces import (
     Rule,
     Step,
     close,
-    reflect,
     replay,
 )
 
 __version__ = "0.1.0.dev0"
 __all__ = [
     "Assumption", "BudgetExceeded", "Derivation", "Domain", "InvalidDerivation",
-    "Judgment", "OperationSpace", "Rule", "Step", "close", "reflect", "replay",
+    "Judgment", "OperationSpace", "Rule", "Step", "close", "replay",
     "decode_derivation", "decode_space", "derivation_digest", "encode_derivation",
     "encode_space", "judgment_digest", "space_digest",
 ]
