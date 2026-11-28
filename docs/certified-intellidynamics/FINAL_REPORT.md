@@ -69,7 +69,10 @@ their proof.
   `HM_LEAN` or `HM_MMVERIFY`; the selected Lean module was built and audited
   separately, while the external Metamath target remains unrun.
 - Hypermath Lean 4.14.0: library, certified executable, theorem audit, and four
-  executable outcomes passed.
+  executable outcomes passed. (This line records the toolchain of the dated
+  verification run; the Lean module it exercised has since been archived as
+  work in progress, so the result is a record of that run rather than a
+  statement about the active Hypermath build.)
 - Metamathethicology: 148 passed, 1 skipped. The skip is the existing optional
   Hyperphysics citation check; Hyperphysics is not a premise of the selected
   fragment.

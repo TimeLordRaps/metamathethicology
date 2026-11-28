@@ -22,7 +22,6 @@ from metamathethicology import (
     close,
     encode_space,
     oreality,
-    reflect,
     replay,
 )
 from metamathethicology.oreality import (
@@ -583,13 +582,10 @@ def test_a_reading_that_disclaims_nothing_cannot_become_a_rule():
         Rule("no-bridge", (cited,), reading, "read the structure and said nothing else")
 
 
-def test_the_readings_can_be_reflected_at_a_strictly_later_stage():
-    space = oreality_space()
-    proof = close(space)
-    ours = next(r.conclusion for r in space.rules if r.name == "read-our-reality")
-    record = reflect(space, proof, ours, at=space.stage + ONE)
-    assert record.predicate == "derivable-in"
-    assert record.domain is Domain.METALOGIC
+# test_the_readings_can_be_reflected_at_a_strictly_later_stage was removed:
+# the metalogic `derivable-in` reflection relation moved to hypermath's L4
+# self-kernel (`Hypermath.L4Compositional.derivableIn`); metamathethicology
+# no longer carries a `reflect` operation or a METALOGIC domain.
 
 
 def test_an_exhausted_budget_is_unknown_rather_than_false():

@@ -57,18 +57,18 @@ external process limit for hostile in-memory objects or resource isolation.
 | Self-representable | Complete space and trace representations recover exactly through the host codec | A representation derived and interpreted inside the native object language |
 | Self-definable | Assumptions, rules, domain boundaries, and stage ranks have explicit recoverable definitions | Internal definitions with an adequacy theorem for their native interpretation |
 | Self-closing | Least finite positive closure under explicitly supplied rules | Native generation and appropriate transfinite/limit closure for richer subjects |
-| Self-verifiable | An external checker replays retained proof steps; later-stage reflection binds that replay | Internal checker realization, a soundness theorem, and a precisely limited reflection principle |
+| Self-verifiable | An external checker replays retained proof steps | Internal checker realization, a soundness theorem, and a precisely limited reflection principle |
 | Self-derivation | Derived judgments retain their exact premise ancestry | Source-native derivation of the generating/checking machinery and lower-order subjects |
 
 No implemented foothold is silently identified with the full target. The
 research phrase "closest thing to Gödelian completeness and Tarski definability"
 is a motivation, not a theorem or a comparative novelty claim.
 
-`reflect` replays a lower-space proof and creates a later-stage `derivable-in`
-judgment bound to the full space, trace, and chosen conclusion. Its strict
-inequality is checked even at limit ordinals. It is not an unrestricted truth
-schema. Manually constructing a similarly named atom proves nothing: assumptions
-and rules remain declarations, and actual replay is the acceptance mechanism.
+The metalogic `derivable-in` reflection relation has moved to hypermath's L4
+self-kernel (`Hypermath.L4Compositional.derivableIn`). This package no longer
+carries a `reflect` operation or a metalogic domain; the combinational-field
+substrate (`OperationSpace`, `close`, `replay`, `Judgment`, `Rule`,
+`Assumption`, `Step`, `Derivation`) is unchanged.
 
 ## Domain extensions, with their requested ancestry preserved
 

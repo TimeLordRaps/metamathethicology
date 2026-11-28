@@ -7,7 +7,7 @@ of `hyperethics` states. They are the measurement behind
 
 They are **not built by this package** and are not part of its test suite. This
 repository has no Lean toolchain and declares no dependency on one. They are
-reproduced against `hyperethics`' own toolchain, which is Lean 4 v4.14.0 pinned
+reproduced against `hyperethics`' own toolchain, which is Lean 4 v4.35.0 pinned
 by `hyperethics/lean4/lean-toolchain`, Mathlib-free:
 
 ```bash

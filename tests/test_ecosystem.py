@@ -17,7 +17,6 @@ from metamathethicology import (
     OperationSpace,
     Rule,
     close,
-    reflect,
     replay,
 )
 
@@ -52,15 +51,13 @@ def test_language_satisfaction_hypersets_hypercalculus_and_reals_feed_a_declared
         "exact rational 1/3 + 2/3 equals 1",
     )
     facts = tuple(Judgment(Domain.METAMATH, "host-check", (text,), stage) for text in descriptions)
-    joint = Judgment(Domain.METALOGIC, "joint-host-checks", ("fixed-example-v1",), stage)
+    joint = Judgment(Domain.METAMATH, "joint-host-checks", ("fixed-example-v1",), stage)
     space = OperationSpace("public-foundation-example", stage, tuple(
         Assumption(fact, "observed by this integration test; not derived in the object language")
         for fact in facts
-    ), (Rule("collect", facts, joint, "finite conjunction of the five supplied premises",
-             bridge="metamathematical observations may be collected as a metalogical record"),))
+    ), (Rule("collect", facts, joint, "finite conjunction of the five supplied premises"),))
     proof = close(space)
     assert replay(space, proof)[-1] == joint
-    assert reflect(space, proof, joint, at=stage + ONE).stage == OMEGA + ONE + ONE
 
 
 def test_bisimulation_does_not_supply_language_truth_or_normative_premises():

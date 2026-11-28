@@ -15,7 +15,6 @@ from metamathethicology import (
     Rule,
     Step,
     close,
-    reflect,
     replay,
     space_digest,
 )
@@ -154,20 +153,10 @@ def test_replay_acceptance_does_not_claim_saturation():
     assert atom("c") in replay(space, close(space))
 
 
-def test_reflection_replays_and_requires_strictly_later_stage():
-    space = chain()
-    proof = close(space)
-    reflected = reflect(space, proof, atom("c"), at=OMEGA + ONE)
-    assert reflected.domain is Domain.METALOGIC
-    assert reflected.predicate == "derivable-in"
-    assert reflected.stage == OMEGA + ONE
-    assert reflected.arguments[0] == space_digest(space)
-    with pytest.raises(ValueError, match="strictly later"):
-        reflect(space, proof, atom("c"), at=OMEGA)
-    with pytest.raises(InvalidDerivation, match="absent"):
-        reflect(space, proof, atom("unproved"), at=OMEGA + ONE)
-    with pytest.raises(InvalidDerivation):
-        reflect(space, replace(proof, steps=proof.steps[::-1]), atom("c"), at=OMEGA + ONE)
+# test_reflection_replays_and_requires_strictly_later_stage was removed:
+# the metalogic `derivable-in` reflection relation moved to hypermath's L4
+# self-kernel (`Hypermath.L4Compositional.derivableIn`); metamathethicology
+# no longer carries a `reflect` operation or a METALOGIC domain.
 
 
 def test_budgets_raise_unknown_instead_of_returning_false():
