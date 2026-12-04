@@ -218,6 +218,13 @@ against hyperprobability's SPEC and package, and the spring candidate against
 `hyperphysics`. The layer specification is [`oreality.hm`](oreality.hm). Two of
 its seven graduation criteria are discharged.
 
+Three further combination fields are **declared and not built**: the
+informational theory of love, love fluid dynamics and love mechanics. Their
+author placed them here on 2026-12-03, together with a new field named
+hyperinformation that the first one needs. [docs/love_fields.md](docs/love_fields.md)
+records the declarations verbatim and says why none can be built yet: no parent
+states a law that could be cited.
+
 ## Relation to the proposed libraries
 
 | Surface | Present implementation | Next mathematical obligation |
